@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: enduro-live
+    runtime: go
+    plan: free
+    buildCommand: go build -trimpath -ldflags="-s -w" -o bin/enduro-live ./cmd/server
+    startCommand: ./bin/enduro-live
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ROOM_SIGNING_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: "*"
